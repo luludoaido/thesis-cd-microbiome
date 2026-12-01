@@ -2,7 +2,8 @@
 # Turns the HMP2 metadata and bioBakery 3 profiles into clean tables with one row per sample.
 
 # Results: metadata of adult CD and controls with HBI, calprotectin and antibiotics;
-# species, genus, taxonomy, butyrate pathways and enzymes
+# species, genus, taxonomy, butyrate pathways, butyrate and propionate enzymes (totals and per species);
+# measured butyrate and propionate (metabolomics)
 
 # Methods: docs/methods.md, 1.1 and section 4
 
@@ -106,13 +107,58 @@ butanoate_pathways <- c("CENTFERM-PWY: pyruvate fermentation to butanoate",
 butyrate_ecs <- c("2.3.1.19: Phosphate butyryltransferase",
                   "2.7.2.7: Butyrate kinase",
                   "2.8.3.8: Acetate CoA-transferase")
+propionate_ecs <- c("4.1.1.41: Methylmalonyl-CoA decarboxylase",
+                    "4.2.1.28: Propanediol dehydratase",
+                    "4.2.1.54: Lactoyl-CoA dehydratase")
 
 pathways <- fread(file.path(dir_raw, "hmp2/pathabundances_3.tsv"), header = TRUE)
 pathways <- features_by_sample(pathways[pathways[[1]] %in% butanoate_pathways], "_pathabundance_cpm$")
 save_table(pathways, hmp2_meta, "hmp2", "pathways")
 
 ecs <- fread(file.path(dir_raw, "hmp2/ecs_3.tsv"), header = TRUE)   # 700 MB, takes a moment
-ecs <- ecs[ecs[[1]] %in% butyrate_ecs]
+ecs <- ecs[sub("\\|.*", "", ecs[[1]]) %in% c(butyrate_ecs, propionate_ecs)]
 ecs[, (2:ncol(ecs)) := lapply(.SD, as.numeric), .SDcols = 2:ncol(ecs)]
-ecs <- features_by_sample(ecs, "_level4ec$")
-save_table(ecs, hmp2_meta, "hmp2", "enzymes")
+
+# total rows for the tests (see methods 4.8)
+totals <- features_by_sample(ecs[!grepl("|", ecs[[1]], fixed = TRUE)], "_level4ec$")
+save_table(totals, hmp2_meta, "hmp2", "enzymes")
+
+# rows per species, only for the contributor table (see methods 14.3):
+# long table with sample, enzyme, genus, species and CPM (values > 0 only)
+by_species <- as_tibble(ecs[grepl("|", ecs[[1]], fixed = TRUE)]) %>%
+  rename(feature = 1) %>%
+  pivot_longer(-feature, names_to = "sample_id", values_to = "cpm") %>%
+  filter(cpm > 0) %>%
+  mutate(sample_id = sub("_level4ec$", "", sample_id),
+         ec = sub("\\|.*", "", feature),
+         genus = str_match(feature, "g__([^.]+)")[, 2],
+         species = clean_species(sub(".*s__", "", sub(".*\\|", "", feature)))) %>%
+  filter(sample_id %in% hmp2_meta$sample_id) %>%
+  select(sample_id, ec, genus, species, cpm)
+write_csv(by_species, file.path(out_dir, "hmp2_enzymes_by_species.csv"))
+
+# --- Measured butyrate and propionate (metabolomics, see methods 4.9) ---
+# BIOM 1.0 (JSON); sparse matrix with rows = metabolites, columns = samples; values are peak intensities
+mbx <- jsonlite::fromJSON(gzfile(file.path(dir_raw, "hmp2/HMP2_metabolomics_w_metadata.biom.gz")))
+scfa_rows <- c(butyrate = "HILn_QI36", propionate = "HILn_QI28433")   # HMDB00039, HMDB00237
+idx <- match(scfa_rows, mbx$rows$id) - 1                               # BIOM indices start at 0
+stopifnot(!is.na(idx))
+
+scfa <- as_tibble(mbx$data[mbx$data[, 1] %in% idx, , drop = FALSE], .name_repair = ~ c("row", "col", "value")) %>%
+  mutate(metabolite = names(scfa_rows)[match(row, idx)],
+         mbx_id = mbx$columns$id[col + 1]) %>%
+  select(mbx_id, metabolite, value) %>%
+  pivot_wider(names_from = metabolite, values_from = value)
+rm(mbx)
+
+# person and visit; metagenome of the same stool sample (first one if a stool sample has two)
+mbx_meta <- hmp2_meta_raw %>%
+  filter(data_type == "metabolomics") %>%
+  transmute(mbx_id = `External ID`, subject_id = `Participant ID`, site_sub_coll, time = week_num)
+scfa <- scfa %>%
+  inner_join(mbx_meta, by = "mbx_id") %>%
+  inner_join(hmp2_meta %>% distinct(subject_id, diagnosis, site), by = "subject_id") %>%
+  left_join(hmp2_meta %>% distinct(site_sub_coll, .keep_all = TRUE) %>% select(sample_id, site_sub_coll),
+            by = "site_sub_coll") %>%
+  select(mbx_id, sample_id, subject_id, diagnosis, site, time, butyrate, propionate)
+write_csv(scfa, file.path(out_dir, "hmp2_scfa.csv"))

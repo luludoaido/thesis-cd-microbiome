@@ -65,14 +65,14 @@ As of 2026-10-28, genus level, main analysis (10 % prevalence filter).
 ### 0.6 Measured butyrate from HMP2
 - **Decision:** HMP2 is the cohort for measured butyrate and propionate (relative peak intensities, not mM), compared within the cohort only.
 - **Why:** the only cohort with reliably annotated butyrate (HMDB0000039) and propionate (HMDB0000237); acetate is missing.
-- **Status:** part of H3, work in progress (0.7). The HMP2 metabolomics are not yet in `data/processed`.
-- **Date:** 2026-09-18
+- **Status:** part of H3 (section 15). The metabolomics are in `data/processed/hmp2/hmp2_scfa.csv` (4.9).
+- **Date:** 2026-09-18; status updated 2026-12-01
 
 ### 0.7 SQ3 / H3
-- **Plan so far:** H3b (enzymes, EC level) as main analysis; H3a (measured butyrate and propionate) as exploratory check whether enzymes and metabolites agree.
-- **Why:** measured butyrate rests on 14 adult controls. Franzosa has enzymes but no pathways, so the enzyme level keeps H3b comparable across both cohorts.
-- **Status:** work in progress; how exactly H3 is done is not decided yet.
-- **Date:** 2026-09-22; status updated 2026-11-16
+- **Decision:** H3 has three parts: H3b butyrate enzymes, EC level, in Franzosa and HMP2 (section 14); the link to H2b, with the butyrate producers added to the enzyme models (14.2) and set against measured butyrate (15.3); and H3a measured butyrate in HMP2 as an exploratory check (section 15). Propionate is computed alongside it (enzymes and measured). Whether it goes into the thesis is decided after the results.
+- **Why:** enzymes are available in both cohorts. Measured butyrate rests on 14 adult controls (0.9) and can therefore only be a check. The link shows whether the H2 → H3 chain holds.
+- **Status:** done 2026-12-01. The EC enzymes turned out to reflect butyrate producers poorly (14.3, 15.3).
+- **Date:** 2026-09-22; status updated 2026-11-16; decision 2026-11-28 (agreed with the supervisor)
 
 ### 0.8 No own processing of raw reads
 - **Decision:** IBDomics and Sheba are not processed from raw reads (MetaPhlAn + HUMAnN) for now.
@@ -108,9 +108,9 @@ As of 2026-10-28, genus level, main analysis (10 % prevalence filter).
 - **Date:** 2026-09-29
 
 ### 0.14 Order of the analyses and machine learning
-- **Decision:** variability and diversity first, then taxa, then metabolites. PCA and UMAP are compared. Machine learning only if more power is needed at the end.
-- **Why:** diversity is the basis for the other analyses.
-- **Date:** 2026-09-29
+- **Decision:** variability and diversity first, then taxa, then metabolites. PCA and UMAP are compared. Machine learning only for one question: a diet score trained on healthy people and applied to HMP2 (section 16).
+- **Why:** diversity is the basis for the other analyses. Dietary records are often missing, so diet is approached through the microbiome.
+- **Date:** 2026-09-29; ML decision 2026-11-28 (agreed with the supervisor), HMP2 only 2026-12-01
 
 ---
 
@@ -181,7 +181,7 @@ As of 2026-10-28, genus level, main analysis (10 % prevalence filter).
 - **Changes:** Hall was used for SQ1/SQ2 from 2026-09-29 (9 CD / 12 control persons after exclusions). Not used for the hypotheses since 2026-11-09; reason recorded 2026-11-16.
 
 ### 1.11 Main test and checks
-- **Rule:** continuous outcomes in Franzosa (one sample per person): Wilcoxon rank-sum test is the main test; lm with centre is the check and gives the effect size. Hall and HMP2: mixed model on all samples (1.5), Wilcoxon on the median per person as check. Every model effect is reported with a 95 % CI (t quantile, Satterthwaite df for lmer; `ci_cd()` in `R/00_setup.R`). Exceptions: binary outcomes (Fisher / logistic models, 10.6, 11.2) and H2b (MaAsLin2, 11.3).
+- **Rule:** continuous outcomes in Franzosa (one sample per person): Wilcoxon rank-sum test is the main test; lm with centre is the check and gives the effect size. Hall and HMP2: mixed model on all samples (1.5), Wilcoxon on the median per person as check. Every model effect is reported with a 95 % CI (t quantile, Satterthwaite df for lmer; `ci_cd()` in `R/00_setup.R`). Exceptions: binary outcomes (Fisher / logistic models, 10.6, 11.2), H2b (MaAsLin2, 11.3) and the diet score (lmer only, 16.3).
 - **Why:** the values are often skewed; Wilcoxon needs no normal distribution. The centre was checked in Franzosa: no effect on Shannon (p = 1.0) and MD-index (p = 0.31, 13 taxa; 0.47 with the 7 taxa of the summary), but on richness (p < 0.001), Bray-Curtis score (p = 0.03) and Aitchison score (p < 0.001). The CD effect stays the same after adjustment, so a Wilcoxon stratified by centre (van Elteren) is not needed. Residuals of lm/lmer are not normal but nearly symmetric; both are robust to this.
 - **Source:** Wilcoxon 1945; Mann & Whitney 1947; Lumley 2002; Schielzeth 2020; Satterthwaite 1946.
 - **Changes:** 2026-11-16: HMP2 Wilcoxon check in `08` changed from the earliest sample to the median per person; 95 % CI added in `08` and `09`.
@@ -280,7 +280,15 @@ As of 2026-10-28, genus level, main analysis (10 % prevalence filter).
 - **Rule:** total rows only, not the rows stratified by species. Pathways CENTFERM-PWY, PWY-5676 and PWY-5677; enzymes EC 2.3.1.19 (phosphate butyryltransferase), 2.7.2.7 (butyrate kinase) and 2.8.3.8 (acetate CoA-transferase).
 - **Why:** single genes such as *but* and *buk* can be misannotated, so whole pathways are more robust. The selection is an own decision; succinate fermentation is not covered by Vital 2014.
 - **Source:** Vital 2014.
-- **Propionate:** EC 4.1.1.41, 4.2.1.28 and 4.2.1.54 were planned; not in the code, H3 is work in progress (0.7).
+- **Propionate:** EC 4.1.1.41, 4.2.1.28 and 4.2.1.54, total rows as for butyrate (14.1).
+- **Per species:** the rows per species of the six enzymes are saved separately (`hmp2_enzymes_by_species.csv`), only for the contributor table (14.3).
+- **Changes:** 2026-11-30: propionate enzymes and rows per species added.
+
+### 4.9 Measured butyrate and propionate
+- **Rule:** `HMP2_metabolomics_w_metadata.biom.gz` (BIOM 1.0). Butyrate = HILn_QI36 (HMDB00039), propionate = HILn_QI28433 (HMDB00237), both HILIC negative mode, measured in all samples. Values are peak intensities, not concentrations, and are log10-transformed.
+- **Linking:** samples are linked to persons via the HMP2 metadata (`data_type == "metabolomics"`) and to the metagenome of the same stool sample via `site_sub_coll`; if a stool sample has two metagenomes, the first is used.
+- **Result:** 198 samples from 37 of the 44 persons (23 CD, 14 controls); 175 with a metagenome of the same stool sample.
+- **Date:** 2026-12-01
 
 ---
 
@@ -527,6 +535,60 @@ As of 2026-10-28, genus level, main analysis (10 % prevalence filter).
 
 ---
 
+## 14 H3b: butyrate and propionate genes
+
+### 14.1 Enzymes
+- **Rule:** butyrate EC 2.3.1.19, 2.7.2.7 and 2.8.3.8 (main, each tested on its own, Holm over the three); propionate EC 4.1.1.41, 4.2.1.28 and 4.2.1.54 (exploratory, Holm over the tested ones). An enzyme is tested in a cohort only if it is found in at least 10 % of the samples (as 1.3); EC 4.2.1.54 is therefore not tested in HMP2 (7 %). HMP2 butyrate pathways (4.8) as check. Values log10, zeros replaced as in 10.3.
+- **Why:** the enzymes differ up to 50-fold in abundance, so a sum would mostly be butyrate kinase.
+- **Code:** `R/12_butyrate_genes.R`.
+
+### 14.2 Models and link to H2b
+- **Rule:** tests as in 1.11 (Franzosa Wilcoxon main, lm with centre as check, also without antibiotics; HMP2 lmer with centre and person as main, Wilcoxon on the median per person as check). Link to H2b: the log10 sum of the H2b butyrate producers (F. prausnitzii, Roseburia, E. rectale, A. hadrus, E. hallii, Coprococcus; 11.3, 11.6) is added to the model, and the change of the CD effect is reported. This is an association, not a cause.
+
+### 14.3 Which bacteria carry the enzymes (HMP2)
+- **Rule:** HUMAnN rows per species, summed per genus and diagnosis over all samples, as share of the enzyme. Descriptive.
+- **Why:** the EC numbers are not specific to butyrate producers. In HMP2, butyrate kinase comes mostly from Bacteroides (72 % in controls) and acetate CoA-transferase in CD largely from Escherichia and Klebsiella; F. prausnitzii and Roseburia hardly appear, because their butyryl-CoA:acetate CoA-transferase (but) has no EC number of its own in HUMAnN. The EC results therefore measure the butyrate potential only in part.
+- **Source:** Vital 2014.
+
+---
+
+## 15 H3a: measured butyrate
+
+### 15.1 Data
+- **Rule:** HMP2 only (4.9). Exploratory because of the 14 controls (0.9).
+
+### 15.2 CD vs. controls
+- **Rule:** butyrate and propionate, same tests as 1.11: lmer with centre and person (main), Wilcoxon on the median per person (check).
+
+### 15.3 Link to H2b and H3b
+- **Rule:** measured butyrate vs. the H2b producers (11.3) and vs. each butyrate enzyme (14.1) of the same stool sample: `lmer(log10 butyrate ~ log10 x + diagnosis + site + (1 | person))`, zeros replaced as in 10.3. Spearman on the medians per person as check.
+- **Note:** this shows an association, not a cause.
+- **Date:** 2026-12-01
+
+---
+
+## 16 Machine learning: diet score
+
+### 16.1 Training data and cohort
+- **Rule:** De Filippis 2019 from curatedMetagenomicData (version 2021-03-31, `01_download_cmd.R`): 93 healthy adults from Italy with a profile, one sample each; 72 plant-based (vegan or vegetarian) and 21 omnivores. Genus level, genera present in ≥ 10 % of the training samples (1.3) and also in HMP2: 79 genera. Relative abundances, log10, zeros replaced by half the smallest training value (as 10.3); the same value is used for HMP2.
+- **HMP2 only:** the genera that carry the signal (e.g. Lawsonibacter, Lachnoclostridium, Allisonella) only exist in MetaPhlAn 3. Franzosa has MetaPhlAn 2 profiles (2.1), where they are missing or merged into other groups. With only the genera of all three datasets, the model found no signal (AUC 0.46). Other training data in curatedMetagenomicData have almost only omnivores.
+- **Why no dietary records:** the score is meant for cohorts without dietary data, which is the common case. The HMP2 diet questionnaire is therefore not used.
+- **Date:** 2026-12-01
+
+### 16.2 Model and quality check
+- **Rule:** LASSO logistic regression (glmnet, alpha = 1, lambda.min from an inner 5-fold cross-validation). Plant-based vs. omnivore. Quality: stratified 5-fold cross-validation, repeated 20 times, AUC compared with 100 runs with permuted diet labels (seed 1.7). The final model is trained on all 93 samples.
+- **Result:** AUC 0.74 (0.66–0.82), permuted 0.48 (95th percentile 0.60), p = 0.01. 8 genera in the final model, 7 of them pointing to omnivore (Lawsonibacter, Lachnoclostridium, Allisonella strongest); only Akkermansia points to plant-based.
+- **Note:** the score is the predicted probability of a plant-based diet. Its absolute level takes over the share of plant-based persons in the training data (77 %), so it is only compared between groups, not read as a share.
+- **Source:** De Filippis 2019; Friedman 2010; Fackelmann 2025 (larger multi-cohort study, AUC 0.82–0.90).
+
+### 16.3 CD vs. controls and checks
+- **Rule:** lmer on the log-odds with centre and person on all HMP2 samples (1.5). No Wilcoxon on the median per person, unlike 1.11. Three checks: (1) MD-index (Pascal, 10.2) added to the model; (2) model retrained without Lachnoclostridium, with the same steps as 16.2; (3) main model and model without Lachnoclostridium in centre M only (12 CD, 13 controls), because centre C has 1 control and 18 CD.
+- **Result:** the score was lower in CD (log-odds −0.78, 95 % CI −1.46 to −0.10, p = 0.025), and the MD-index did not change it (−0.83, p = 0.018). Almost the whole effect came from Lachnoclostridium (present in 79 % of CD vs. 36 % of control samples; mainly C. bolteae, C. clostridioforme and C. symbiosum, which are increased in IBD dysbiosis, Lloyd-Price 2019). Without it, the model still separated diets (AUC 0.69), but the CD effect disappeared (+0.17, −0.33 to 0.66, p = 0.50). In centre M the effect was the same (−0.76, −1.56 to 0.05, p = 0.065) and again disappeared without Lachnoclostridium (+0.13, p = 0.61).
+- **Interpretation:** the score does not show a diet difference between CD and controls. A model trained on healthy people read a dysbiosis genus as "omnivore". The Pascal MD-index does not contain this genus, so it did not catch the effect. The original effect lies outside the CI of the model without Lachnoclostridium, so its disappearance is not only a matter of power; a small diet difference can still not be excluded.
+- **Date:** 2026-12-01
+
+---
+
 ## Literature
 
 - Aitchison J (1986). The statistical analysis of compositional data. doi:10.1007/978-94-009-4109-0
@@ -544,10 +606,13 @@ As of 2026-10-28, genus level, main analysis (10 % prevalence filter).
 - Cattonaro F et al. (2020). Do you cov me? Effect of coverage reduction on metagenome shotgun sequencing studies. F1000Res 7:1767. doi:10.12688/f1000research.16804.4
 - Darfeuille-Michaud A et al. (2004). High prevalence of adherent-invasive Escherichia coli associated with ileal mucosa in Crohn's disease. Gastroenterology 127(2):412-421. doi:10.1053/j.gastro.2004.04.061
 - David LA et al. (2014). Diet rapidly and reproducibly alters the human gut microbiome. Nature 505(7484):559-563. doi:10.1038/nature12820
+- De Filippis F et al. (2019). Distinct genetic and functional traits of human intestinal Prevotella copri strains are associated with different habitual diets. Cell Host Microbe 25(3):444-453.e3. doi:10.1016/j.chom.2019.01.004
 - De Filippo C et al. (2010). Impact of diet in shaping gut microbiota revealed by a comparative study in children from Europe and rural Africa. Proc Natl Acad Sci USA 107(33):14691-14696. doi:10.1073/pnas.1005963107
 - D'Haens G et al. (2012). Fecal calprotectin is a surrogate marker for endoscopic lesions in inflammatory bowel disease. Inflamm Bowel Dis 18(12):2218-2224. doi:10.1002/ibd.22917
 - Duncan SH et al. (2007). Reduced dietary intake of carbohydrates by obese subjects results in decreased concentrations of butyrate and butyrate-producing bacteria in feces. Appl Environ Microbiol 73(4):1073-1078.
+- Fackelmann G et al. (2025). Gut microbiome signatures of vegan, vegetarian and omnivore diets and associated health outcomes across 21,561 individuals. Nat Microbiol 10(1):41-52. doi:10.1038/s41564-024-01870-z
 - Franzosa EA et al. (2019). Gut microbiome structure and metabolic activity in inflammatory bowel disease. Nat Microbiol 4(2):293-305. doi:10.1038/s41564-018-0306-4
+- Friedman J, Hastie T, Tibshirani R (2010). Regularization paths for generalized linear models via coordinate descent. J Stat Softw 33(1):1-22. doi:10.18637/jss.v033.i01
 - Gevers D et al. (2014). The treatment-naive microbiome in new-onset Crohn's disease. Cell Host Microbe 15(3):382-392. doi:10.1016/j.chom.2014.02.005
 - Gloor GB et al. (2017). Microbiome datasets are compositional: and this is not optional. Front Microbiol 8:2224. doi:10.3389/fmicb.2017.02224
 - Gower JC (1966). Some distance properties of latent root and vector methods used in multivariate analysis. Biometrika 53(3/4):325-338. doi:10.2307/2333639
