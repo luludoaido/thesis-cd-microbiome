@@ -3,8 +3,6 @@
 # and confirms that the project is consistent.
 # Run from the project folder: Rscript R/checks/renv_sync.R
 
-# Result 2026-12-07: Maaslin2 and glmnet (plus 44 dependencies) were missing in renv.lock
-
 # 1. Packages loaded in R/ (data/ and results/ are skipped via .renvignore)
 used <- unique(renv::dependencies("R", quiet = TRUE)$Package)
 

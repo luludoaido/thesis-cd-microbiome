@@ -78,3 +78,6 @@ data/       empty; see Data above
 
 ## Methods
 All rules, thresholds and their sources are in [`docs/methods.md`](docs/methods.md).
+
+## License
+Code: MIT (see `LICENSE`). The data are not part of this repository and keep the licences of their original sources (HMP2/IBDMDB, Franzosa et al. 2019).
