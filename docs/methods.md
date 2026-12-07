@@ -69,14 +69,15 @@ As of 2026-10-28, genus level, main analysis (10 % prevalence filter).
 - **Date:** 2026-09-18; status updated 2026-12-01
 
 ### 0.7 SQ3 / H3
-- **Decision:** H3 has three parts: H3b butyrate enzymes, EC level, in Franzosa and HMP2 (section 14); the link to H2b, with the butyrate producers added to the enzyme models (14.2) and set against measured butyrate (15.3); and H3a measured butyrate in HMP2 as an exploratory check (section 15). Propionate is computed alongside it (enzymes and measured). Whether it goes into the thesis is decided after the results.
+- **Decision:** H3 has three parts: H3a butyrate enzymes, EC level, in Franzosa and HMP2 (section 14); the link to H2b, with the butyrate producers added to the enzyme models (14.2) and set against measured butyrate (15.3); and H3b measured butyrate in HMP2 as an exploratory check (section 15). Propionate is computed alongside it (enzymes and measured) and reported as exploratory only, without a hypothesis (decided 2026-12-07).
+- **Numbering:** H3a and H3b were swapped on 2026-12-07 so that the order follows the analysis chain taxa → genes (potential) → measured butyrate and the script order (12, 13). Before, H3a was measured butyrate and H3b the enzymes.
 - **Why:** enzymes are available in both cohorts. Measured butyrate rests on 14 adult controls (0.9) and can therefore only be a check. The link shows whether the H2 → H3 chain holds.
 - **Status:** done 2026-12-01. The EC enzymes turned out to reflect butyrate producers poorly (14.3, 15.3).
 - **Date:** 2026-09-22; status updated 2026-11-16; decision 2026-11-28 (agreed with the supervisor)
 
 ### 0.8 No own processing of raw reads
 - **Decision:** IBDomics and Sheba are not processed from raw reads (MetaPhlAn + HUMAnN) for now.
-- **Why:** it would only extend SQ1/SQ2/H3b, needs a cluster and about 1.5–2 TB.
+- **Why:** it would only extend SQ1/SQ2/H3a, needs a cluster and about 1.5–2 TB.
 - **Status:** deferred; only if time is left.
 - **Date:** 2026-09-29
 
@@ -93,7 +94,7 @@ As of 2026-10-28, genus level, main analysis (10 % prevalence filter).
 - **Changes:** 2026-11-16: the planned fixed-effect meta-analysis and the pooled variant are dropped.
 
 ### 0.11 Which data for which question
-- **Decision:** SQ1, SQ2 and H3b need only shotgun metagenomes; H3a needs measured metabolites. SQ1 and SQ2 use Franzosa and HMP2 (1.10); SQ3 uses HMP2 and Franzosa (work in progress, 0.7).
+- **Decision:** SQ1, SQ2 and H3a need only shotgun metagenomes; H3b needs measured metabolites. SQ1 and SQ2 use Franzosa and HMP2 (1.10); H3a uses Franzosa and HMP2, H3b HMP2 only (0.7).
 - **Date:** 2026-09-22
 - **Changes:** 2026-11-09: Hall no longer used for the hypotheses.
 
@@ -547,7 +548,7 @@ As of 2026-10-28, genus level, main analysis (10 % prevalence filter).
 
 ---
 
-## 14 H3b: butyrate and propionate genes
+## 14 H3a: butyrate and propionate genes
 
 ### 14.1 Enzymes
 - **Rule:** butyrate EC 2.3.1.19, 2.7.2.7 and 2.8.3.8 (main, each tested on its own, Holm over the three); propionate EC 4.1.1.41, 4.2.1.28 and 4.2.1.54 (exploratory, Holm over the tested ones). An enzyme is tested in a cohort only if it is found in at least 10 % of the samples (as 1.3); EC 4.2.1.54 is therefore not tested in HMP2 (7 %). HMP2 butyrate pathways (4.8) as check. Values log10, zeros replaced as in 10.3.
@@ -564,7 +565,7 @@ As of 2026-10-28, genus level, main analysis (10 % prevalence filter).
 
 ---
 
-## 15 H3a: measured butyrate
+## 15 H3b: measured butyrate
 
 ### 15.1 Data
 - **Rule:** HMP2 only (4.9). Exploratory because of the 14 controls (0.9).
@@ -572,7 +573,7 @@ As of 2026-10-28, genus level, main analysis (10 % prevalence filter).
 ### 15.2 CD vs. controls
 - **Rule:** butyrate (main) and propionate (exploratory, no hypothesis), same tests as 1.11: lmer with centre and person (main), Wilcoxon on the median per person (check).
 
-### 15.3 Link to H2b and H3b
+### 15.3 Link to H2b and H3a
 - **Rule:** measured butyrate vs. the H2b producers (11.3) and vs. each butyrate enzyme (14.1) of the same stool sample: `lmer(log10 butyrate ~ log10 x + diagnosis + site + (1 | person))`, zeros replaced as in 10.3. Spearman on the medians per person as check.
 - **Note:** this shows an association, not a cause.
 - **Date:** 2026-12-01

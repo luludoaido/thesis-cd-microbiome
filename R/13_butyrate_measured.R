@@ -1,4 +1,4 @@
-# --- 13 H3a: measured butyrate and propionate (HMP2) ---
+# --- 13 H3b: measured butyrate and propionate (HMP2) ---
 # Compares CD and controls in measured butyrate and propionate, and checks whether measured
 # butyrate goes with the H2b butyrate producers and the butyrate enzymes of the same stool
 # sample. HMP2 only, exploratory (14 controls, see methods 0.9).
@@ -41,7 +41,7 @@ test_scfa <- function(y) {
 }
 scfa_tests <- map_dfr(c("log_butyrate", "log_propionate"), test_scfa)
 print(scfa_tests, width = Inf)
-write_csv(scfa_tests, file.path(outdir, "h3a_scfa_tests.csv"))
+write_csv(scfa_tests, file.path(outdir, "h3b_scfa_tests.csv"))
 
 # --- Chain: does measured butyrate go with producers and enzymes? (see methods 15.3) ---
 # same stool sample; log10 with zeros replaced as in 10.3; diagnosis, centre and person in the model
@@ -73,7 +73,7 @@ chain <- map_dfr(c("producers", "2.3.1.19", "2.7.2.7", "2.8.3.8"), function(x) {
          spearman_per_person = cor(pp$x, pp$y, method = "spearman"))
 })
 print(chain, width = Inf)
-write_csv(chain, file.path(outdir, "h3a_butyrate_chain.csv"))
+write_csv(chain, file.path(outdir, "h3b_butyrate_chain.csv"))
 
 # --- Plot: butyrate and propionate per person ---
 p <- scfa %>%
@@ -89,4 +89,4 @@ p <- scfa %>%
   labs(x = NULL, y = "Peak intensity (log scale)",
        title = "Measured butyrate and propionate in HMP2 (median per person)") +
   theme_plot
-ggsave(file.path(outdir, "h3a_scfa_cd_vs_control.png"), p, width = 7, height = 4.5, dpi = 200)
+ggsave(file.path(outdir, "h3b_scfa_cd_vs_control.png"), p, width = 7, height = 4.5, dpi = 200)

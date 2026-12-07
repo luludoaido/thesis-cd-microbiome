@@ -1,4 +1,4 @@
-# --- 12 H3b: butyrate and propionate genes ---
+# --- 12 H3a: butyrate and propionate genes ---
 # Compares CD and controls in the enzymes of butyrate and propionate production, tests whether
 # the butyrate producers of H2b explain a difference, and shows which bacteria carry the
 # enzymes (HMP2). Franzosa and HMP2 only.
@@ -117,7 +117,7 @@ tests <- bind_rows(
   mutate(p_holm = if (first(analysis) == "main") p.adjust(p_main, "holm") else NA_real_) %>%
   ungroup()
 print(tests, n = Inf, width = Inf)
-write_csv(tests, file.path(outdir, "h3b_enzyme_tests.csv"))
+write_csv(tests, file.path(outdir, "h3a_enzyme_tests.csv"))
 
 # --- Link to H2b: how much does the CD effect change with the producers in the model? ---
 link <- tests %>%
@@ -126,7 +126,7 @@ link <- tests %>%
   pivot_wider(names_from = analysis, values_from = estimate_log10) %>%
   mutate(change_pct = (`with H2b producers` - main) / abs(main) * 100)
 print(link)
-write_csv(link, file.path(outdir, "h3b_link_h2b.csv"))
+write_csv(link, file.path(outdir, "h3a_link_h2b.csv"))
 
 # --- HMP2: which bacteria carry the butyrate enzymes? (see methods 14.3) ---
 contrib <- read_csv(file.path(dir_processed, "hmp2/hmp2_enzymes_by_species.csv"), show_col_types = FALSE) %>%
@@ -141,7 +141,7 @@ contrib <- read_csv(file.path(dir_processed, "hmp2/hmp2_enzymes_by_species.csv")
   arrange(ec, diagnosis, desc(share_pct))
 print(contrib %>% group_by(ec, diagnosis) %>% slice_head(n = 5), n = Inf)
 print(contrib %>% group_by(ec, diagnosis) %>% summarise(h2b_genera_pct = sum(share_pct[h2b_producer]), .groups = "drop"))
-write_csv(contrib, file.path(outdir, "h3b_enzyme_contributors.csv"))
+write_csv(contrib, file.path(outdir, "h3a_enzyme_contributors.csv"))
 
 # --- Plot: CD effect per enzyme, both cohorts (main analysis) ---
 p <- tests %>%
@@ -157,4 +157,4 @@ p <- tests %>%
   labs(x = "CD vs. controls (log10, 95 % CI)", y = NULL, colour = NULL,
        title = "Butyrate and propionate enzymes in CD") +
   theme_plot
-ggsave(file.path(outdir, "h3b_enzymes_forest.png"), p, width = 8, height = 6, dpi = 200)
+ggsave(file.path(outdir, "h3a_enzymes_forest.png"), p, width = 8, height = 6, dpi = 200)
