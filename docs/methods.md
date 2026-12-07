@@ -570,7 +570,7 @@ As of 2026-10-28, genus level, main analysis (10 % prevalence filter).
 - **Rule:** HMP2 only (4.9). Exploratory because of the 14 controls (0.9).
 
 ### 15.2 CD vs. controls
-- **Rule:** butyrate and propionate, same tests as 1.11: lmer with centre and person (main), Wilcoxon on the median per person (check).
+- **Rule:** butyrate (main) and propionate (exploratory, no hypothesis), same tests as 1.11: lmer with centre and person (main), Wilcoxon on the median per person (check).
 
 ### 15.3 Link to H2b and H3b
 - **Rule:** measured butyrate vs. the H2b producers (11.3) and vs. each butyrate enzyme (14.1) of the same stool sample: `lmer(log10 butyrate ~ log10 x + diagnosis + site + (1 | person))`, zeros replaced as in 10.3. Spearman on the medians per person as check.

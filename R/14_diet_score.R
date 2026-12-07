@@ -11,6 +11,7 @@
 # - check: model retrained without Lachnoclostridium (AUC and CD effect)
 # - check: both models in centre M only, where CD and controls are balanced
 # - forest plot of the CD effect in all models
+# - bar plot of the genera in the final model
 
 # Methods: docs/methods.md, section 16
 
@@ -138,3 +139,16 @@ p <- cd_models %>%
        title = "Diet score in HMP2", subtitle = "lmer with person (and centre when both centres are used)") +
   theme_plot
 ggsave(file.path(outdir, "ml_diet_score_hmp2.png"), p, width = 7.5, height = 4, dpi = 200)
+
+# --- Plot: genera in the final model ---
+p_coef <- coefs %>%
+  mutate(genus = fct_reorder(genus, coef),
+         direction = if_else(coef > 0, "plant-based", "omnivore")) %>%
+  ggplot(aes(coef, genus, fill = direction)) +
+  geom_col() +
+  geom_vline(xintercept = 0, colour = "grey60") +
+  scale_fill_manual(values = c(omnivore = okabe_ito[["vermillion"]], `plant-based` = okabe_ito[["green"]])) +
+  labs(x = "LASSO coefficient (log10 abundance)", y = NULL, fill = NULL,
+       title = "Diet model: 8 genera", subtitle = "Trained on De Filippis 2019") +
+  theme_plot
+ggsave(file.path(outdir, "ml_diet_model_genera.png"), p_coef, width = 6, height = 3.5, dpi = 200)
