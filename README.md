@@ -15,15 +15,50 @@ Supervision: Dr. Tugçe Bilgin Sonay, Prof. Dr. Maria Anisimova.
 | Exploratory | Disease severity; diet score (LASSO trained on De Filippis 2019) | `11_severity_taxa.R`, `14_diet_score.R` |
 
 ## Data
-All data are public. They are not stored in this repository (`data/` keeps only empty folders).
 
-| Cohort | Source | Put into |
+All data are public and not stored in this repository (`data/` keeps only empty folders).
+Save the files under the names below; the scripts read exactly these names.
+
+### HMP2 / IBDMDB (Lloyd-Price et al. 2019)
+Downloaded from [ibdmdb.org/results](https://ibdmdb.org/results), no login needed.
+
+| File | Download | Page |
 |---|---|---|
-| Franzosa 2019 | Supplementary Datasets 1, 2, 4, 6 of the paper | `data/raw/franzosa/` |
-| HMP2 / IBDMDB | ibdmdb.org: `hmp2_metadata_2018-08-20.csv`, `taxonomic_profiles_3.tsv`, `pathabundances_3.tsv`, `ecs_3.tsv`, `HMP2_metabolomics_w_metadata.biom.gz` | `data/raw/hmp2/` |
-| Hall 2017, De Filippis 2019 | curatedMetagenomicData, downloaded by `R/01_download_cmd.R` | `data/raw/cmd/` |
+| `hmp2_metadata_2018-08-20.csv` | [link](https://g-227ca.190ebd.75bc.data.globus.org/ibdmdb/metadata/hmp2_metadata_2018-08-20.csv) | Results → HMP2 Metadata |
+| `taxonomic_profiles_3.tsv` | [link](https://g-227ca.190ebd.75bc.data.globus.org/ibdmdb/products/HMP2/MGX/2018-05-04/taxonomic_profiles_3.tsv.gz) | Metagenomes (MGX), merged tables |
+| `pathabundances_3.tsv` | [link](https://g-227ca.190ebd.75bc.data.globus.org/ibdmdb/products/HMP2/MGX/2018-05-04/pathabundances_3.tsv.gz) | Metagenomes (MGX), merged tables |
+| `ecs_3.tsv` | [link](https://g-227ca.190ebd.75bc.data.globus.org/ibdmdb/products/HMP2/MGX/2018-05-04/ecs_3.tsv.gz) | Metagenomes (MGX), merged tables |
+| `HMP2_metabolomics_w_metadata.biom.gz` | [link](https://g-227ca.190ebd.75bc.data.globus.org/ibdmdb/products/HMP2/MBX/HMP2_metabolomics_w_metadata.biom.gz) | Metabolomics (MBX), merged tables |
 
-Hall 2017 is used for the description and diversity analyses only, not for the hypothesis tests (different lab kit within the cohort).
+The three MGX tables are gzipped on the server and must be unpacked; the `.biom.gz` stays packed.
+All in one go (from the project folder):
+
+```bash
+cd data/raw/hmp2
+base=https://g-227ca.190ebd.75bc.data.globus.org/ibdmdb
+curl -LO $base/metadata/hmp2_metadata_2018-08-20.csv
+curl -LO $base/products/HMP2/MBX/HMP2_metabolomics_w_metadata.biom.gz
+for f in taxonomic_profiles_3 pathabundances_3 ecs_3; do
+  curl -LO $base/products/HMP2/MGX/2018-05-04/$f.tsv.gz && gunzip $f.tsv.gz
+done
+```
+*Note: the metadata file was saved with `;` as separator; `R/02_clean_hmp2.R` reads it with `sep = ";"`.
+When using the original download (comma-separated), remove `sep = ";"` in line 25.*
+
+### Franzosa et al. 2019
+Supplementary Datasets of the paper ([doi:10.1038/s41564-018-0306-4](https://doi.org/10.1038/s41564-018-0306-4), section "Supplementary information").
+Save into `data/raw/franzosa/` as:
+
+| Supplementary Dataset | Save as |
+|---|---|
+| 1 (metabolite information) | `SupplDataset1_metabolite_info.xlsx` |
+| 2 (metabolite abundances) | `SupplDataset2_metabolites.xlsx` |
+| 4 (species abundances) | `SupplDataset4_species.xlsx` |
+| 6 (enzyme abundances) | `SupplDataset6_enzymes.xlsx` |
+
+### Hall et al. 2017 and De Filippis et al. 2019
+From [curatedMetagenomicData](https://bioconductor.org/packages/curatedMetagenomicData/) (Pasolli et al. 2017), version `2021-03-31`.
+No manual download: `R/01_download_cmd.R` fetches both and writes them to `data/raw/cmd/`.
 
 ## How to run
 R 4.6.0, packages via renv:
