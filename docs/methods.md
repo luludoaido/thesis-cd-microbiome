@@ -34,6 +34,9 @@ As of 2026-10-28, genus level, main analysis (10 % prevalence filter).
 | 11 | H2: fibre-associated taxa | `09_fibre_taxa.R` |
 | 12 | Diet- and CD-associated taxa | `10_species_cd_diet.R` |
 | 13 | Disease severity within CD | `11_severity_taxa.R` |
+| 14 | H3a: butyrate and propionate genes | `12_butyrate_genes.R` |
+| 15 | H3b: measured butyrate | `13_butyrate_measured.R` |
+| 16 | Machine learning: diet score | `01_download_cmd.R`, `14_diet_score.R` |
 
 ---
 
