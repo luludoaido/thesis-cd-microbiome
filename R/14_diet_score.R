@@ -10,6 +10,7 @@
 # - CD effect with the MD-index in the model (is it dysbiosis rather than diet?)
 # - check: model retrained without Lachnoclostridium (AUC and CD effect)
 # - check: both models in centre M only, where CD and controls are balanced
+# - check: model retrained without all literature IBD taxa (AUC and CD effect)
 # - forest plot of the CD effect in all models
 # - bar plot of the genera in the final model
 
@@ -125,7 +126,34 @@ drop_effect <- cd_effect(scores_drop, paste("Without", drop)) %>%
 centre_m <- bind_rows(cd_effect(filter(scores, site == "M"), "Main model, centre M"),
                       cd_effect(filter(scores_drop, site == "M"), paste0("Without ", drop, ", centre M")))
 
-cd_models <- bind_rows(cd_test, md_check, drop_effect, centre_m)
+# --- Check: model without literature IBD taxa (see methods 16.4) ---
+# all taxa of the two MD-index signatures (Pascal 2017, Gevers 2014; methods 10.2), both
+# directions, plus the genera of the IBD dysbiosis species in Lloyd-Price 2019.
+# Gevers orders Bacteroidales and Clostridiales stay: they contain most genera.
+ibd_family <- c("Enterobacteriaceae", "Pasteurellaceae", "Veillonellaceae", "Fusobacteriaceae",
+                "Neisseriaceae", "Micrococcaceae", "Bifidobacteriaceae", "Akkermansiaceae",
+                "Christensenellaceae", "Peptostreptococcaceae")
+ibd_order <- c("Erysipelotrichales", "Coriobacteriales", "Eggerthellales")
+ibd_genus <- c("Gemella", "Escherichia", "Fusobacterium", "Faecalibacterium", "Anaerostipes",
+               "Collinsella", "Methanobrevibacter",   # Pascal 2017
+               "Lachnoclostridium", "Hungatella")      # Lloyd-Price 2019
+drop_ibd <- tax %>%
+  filter(genus %in% genera,
+         family %in% ibd_family | order %in% ibd_order | genus %in% ibd_genus) %>%
+  pull(genus) %>% unique()
+keep_ibd <- setdiff(genera, drop_ibd)
+cat("IBD genera removed:", length(drop_ibd), "- genera left:", length(keep_ibd), "\n")
+set.seed(seed)
+auc_ibd <- replicate(n_repeats, cv_auc(X_def[, keep_ibd], y))
+set.seed(seed)
+final_ibd <- cv.glmnet(X_def[, keep_ibd], y, family = "binomial", alpha = 1, nfolds = 5)
+scores_ibd <- scores %>%
+  mutate(logodds = as.numeric(predict(final_ibd, X_hm[sample_id, keep_ibd], s = "lambda.min", type = "link")))
+ibd_effect <- cd_effect(scores_ibd, "Without IBD taxa") %>%
+  mutate(auc_mean = mean(auc_ibd), auc_min = min(auc_ibd), auc_max = max(auc_ibd),
+         genera_in_model = paste(names(which(coef(final_ibd, s = "lambda.min")[-1, 1] != 0)), collapse = ", "))
+
+cd_models <- bind_rows(cd_test, md_check, drop_effect, centre_m, ibd_effect)
 print(cd_models, width = Inf)
 write_csv(cd_models, file.path(outdir, "ml_diet_cd_vs_control.csv"))
 

@@ -600,8 +600,16 @@ As of 2026-10-28, genus level, main analysis (10 % prevalence filter).
 ### 16.3 CD vs. controls and checks
 - **Rule:** lmer on the log-odds with centre and person on all HMP2 samples (1.5). No Wilcoxon on the median per person, unlike 1.11. Three checks: (1) MD-index (Pascal, 10.2) added to the model; (2) model retrained without Lachnoclostridium, with the same steps as 16.2; (3) main model and model without Lachnoclostridium in centre M only (12 CD, 13 controls), because centre C has 1 control and 18 CD.
 - **Result:** the score was lower in CD (log-odds −0.78, 95 % CI −1.46 to −0.10, p = 0.025), and the MD-index did not change it (−0.83, p = 0.018). Almost the whole effect came from Lachnoclostridium (present in 79 % of CD vs. 36 % of control samples; mainly C. bolteae, C. clostridioforme and C. symbiosum, which are increased in IBD dysbiosis, Lloyd-Price 2019). Without it, the model still separated diets (AUC 0.69), but the CD effect disappeared (+0.17, −0.33 to 0.66, p = 0.50). In centre M the effect was the same (−0.76, −1.56 to 0.05, p = 0.065) and again disappeared without Lachnoclostridium (+0.13, p = 0.61).
-- **Interpretation:** the score does not show a diet difference between CD and controls. A model trained on healthy people read a dysbiosis genus as "omnivore". The Pascal MD-index does not contain this genus, so it did not catch the effect. The original effect lies outside the CI of the model without Lachnoclostridium, so its disappearance is not only a matter of power; a small diet difference can still not be excluded.
+- **Interpretation:** the score does not show a diet difference between CD and controls. A model trained on healthy people read a dysbiosis genus as "omnivore". The Pascal MD-index does not contain this genus, so it did not catch the effect. The original effect lies outside the CI of the model without Lachnoclostridium, so its disappearance is not only a matter of power; a small diet difference can still not be excluded. The broader check without all literature IBD taxa (16.4) gives the same result.
 - **Date:** 2026-12-01
+
+### 16.4 Check: model without literature IBD taxa
+- **Rule:** the model is retrained without all taxa of the two MD-index signatures (Pascal 2017; Gevers 2014 as mapped in 10.2), up and down, and without the genera of the IBD dysbiosis species in Lloyd-Price 2019 (Lachnoclostridium, Hungatella). Same steps as 16.2 and 16.3. The Gevers orders Bacteroidales and Clostridiales are kept, because they contain most genera. 32 of 79 genera are removed, 47 stay.
+- **Why:** the check without Lachnoclostridium (16.3) removes a genus chosen after seeing the result. This check uses only taxa from the literature, chosen without the diet score, and covers both ways a disease taxon can bias the score (increased in CD and "omnivore", or decreased in CD and "plant-based"). Post hoc, decided after 16.3.
+- **Result:** AUC 0.68 (0.55–0.78); no own permutation test, compared with the 95th percentile of the main model (0.60). Final model: Lawsonibacter and Turicimonas, both pointing to omnivore. No CD effect (+0.13, 95 % CI −0.21 to 0.47, p = 0.45).
+- **Limitation:** the diet signal left is weak and unstable; Bacteroidales and Clostridiales could not be removed.
+- **Source:** Pascal 2017; Gevers 2014; Lloyd-Price 2019.
+- **Date:** 2026-12-07
 
 ---
 
