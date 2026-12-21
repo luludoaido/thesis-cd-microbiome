@@ -10,8 +10,8 @@ Supervision: Dr. Tugçe Bilgin Sonay, Prof. Dr. Maria Anisimova.
 |---|---|---|
 | H1 | CD microbiome is more dysbiotic (MD-index, Bray-Curtis) | `08_dysbiosis.R` |
 | H2a/b | Fewer fibre-associated and butyrate-producing taxa in CD | `09_fibre_taxa.R`, `10_species_cd_diet.R` |
-| H3b | Fewer butyrate genes in CD (propionate exploratory) | `12_butyrate_genes.R` |
-| H3a | Less measured butyrate in CD (HMP2, propionate exploratory) | `13_butyrate_measured.R` |
+| H3a | Fewer butyrate genes in CD (propionate exploratory) | `12_butyrate_genes.R` |
+| H3b | Less measured butyrate in CD (HMP2, propionate exploratory) | `13_butyrate_measured.R` |
 | Exploratory | Disease severity; diet score (LASSO trained on De Filippis 2019) | `11_severity_taxa.R`, `14_diet_score.R` |
 
 ## Data
