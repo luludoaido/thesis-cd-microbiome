@@ -335,6 +335,7 @@ As of 2026-10-28, genus level, main analysis (10 % prevalence filter).
 ### 7.3 Alpha diversity measures
 - **Rule:** richness, Shannon and Simpson are calculated; Shannon is the main measure.
 - **Why:** richness counts taxa; Shannon and Simpson also use abundances, so rare taxa count less.
+- **HMP2:** the CD effect on Shannon is reported from the mixed model without and with centre, because the result depends on it (p = 0.044 and p = 0.21, genus level, 10 % filter).
 - **Source:** Shannon 1948; Simpson 1949.
 
 ### 7.4 Stability within a person (Hall, HMP2)
@@ -482,8 +483,8 @@ As of 2026-10-28, genus level, main analysis (10 % prevalence filter).
 ### 11.2 Prevotella/Bacteroides in three parts
 - **Rule:** (1) is Prevotella detected, (2) log10 ratio in samples with both taxa, (3) Prevotella-dominated samples (Prevotella > Bacteroides).
 - **Why:** Prevotella is absent from about two thirds of the samples, and a replacement value would decide the result.
-- **Tests:** (1) logistic model / GLMM, Fisher as check; (2) lm / lmer, Wilcoxon as check; (3) Franzosa: Fisher; HMP2: GLMM dom ~ diagnosis + site + (1 | person), Fisher per person (at least one dominated sample) as check. The GLMM estimate in (3) is very uncertain, because a person is almost always or never Prevotella-dominated.
-- **Changes:** 2026-11-16: GLMM added as HMP2 main test for (3); before, Fisher per person only.
+- **Tests:** (1) logistic model / GLMM, Fisher as check; (2) Franzosa: Wilcoxon, lm with centre as check; HMP2: lmer with centre and person, Wilcoxon on the median per person as check (1.11); (3) Franzosa: Fisher; HMP2: GLMM dom ~ diagnosis + site + (1 | person), Fisher per person (at least one dominated sample) as check. The GLMM estimate in (3) is very uncertain, because a person is almost always or never Prevotella-dominated.
+- **Changes:** 2026-11-16: GLMM added as HMP2 main test for (3); before, Fisher per person only. 2026-12-21: main test for (2) in Franzosa is Wilcoxon, in line with 1.11; results unchanged.
 
 ### 11.3 H2b main method: MaAsLin2
 - **Rule:** abundances are TSS-scaled over all species beforehand, so MaAsLin2 runs with normalization NONE, transform LOG, method LM, no prevalence filter. MaAsLin2 corrects over all terms including site; the hypothesis is only about diagnosis.
