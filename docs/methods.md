@@ -211,7 +211,8 @@ As of 2026-10-28, genus level, main analysis (10 % prevalence filter).
 ### 2.5 Butyrate and propionate
 - **Rule:** metabolite clusters HILIC-neg_Cluster_0013 (butyrate / isobutyrate) and HILIC-neg_Cluster_0003 (propionate) from Dataset 1.
 - **Why:** butyrate and isobutyrate are not separated in this dataset, so they stay together as "butyrate". The values are peak intensities, not concentrations.
-- **Use:** for SCFAs, Franzosa is used for propionate only. The merged butyrate/isobutyrate peak is at most an exploratory check, because isobutyrate comes from protein fermentation and can hide a drop in butyrate.
+- **Use:** not used in any analysis; measured SCFAs come from HMP2 only (4.9, section 15). Franzosa propionate is still extracted by `R/02_clean_franzosa.R` but not analysed. The merged butyrate/isobutyrate peak would not be suitable anyway, because isobutyrate comes from protein fermentation and can hide a drop in butyrate.
+- **Changes:** 2026-12-29: Franzosa SCFAs dropped; measured SCFAs are HMP2 only.
 
 ### 2.6 No further exclusions
 - **Rule:** the 3 samples with very low Shannon (boxplot rule) are flagged but kept. `07_robustness.R` runs the comparison without them (9.3).
