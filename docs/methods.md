@@ -57,8 +57,9 @@ As of 2026-10-28, genus level, main analysis (10 % prevalence filter).
 - **Date:** 2026-09-18
 
 ### 0.4 Excluded dataset candidates
-- **Decision:** about 50 candidates → 13 with both omics → 8 checked in detail → 2 meet every criterion (HMP2, Franzosa). Reasons per candidate in `Datensatz_Tracker_CD_Thesis_v3.xlsx`.
+- **Decision:** 54 candidates screened → 45 excluded at screening → 9 shortlisted → 7 excluded → 2 meet every criterion (HMP2, Franzosa). Primary reason per candidate in `docs/dataset_search_tracker.xlsx` (also as CSV).
 - **Date:** 2026-09-21
+- **Changes:** 2026-12-29: exact numbers from the tracker instead of "about 50 → 13 → 8 → 2"; tracker cleaned and added to the repository.
 
 ### 0.5 No regional balance
 - **Decision:** the goal of 2 North American, 2 European and 2 Asian cohorts is dropped.

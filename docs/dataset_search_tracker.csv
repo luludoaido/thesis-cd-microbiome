@@ -1,0 +1,55 @@
+ID,Study / cohort,Accession / source,Groups,Metabolomics,Stage,Decision,Primary reason,Details
+1,"HMP2 / IBDMDB (Lloyd-Price et al., 2019)",PRJNA398089; ST000923; ibdmdb.org,"Adults: 30 CD, 14 controls (571 samples)","Yes (untargeted, butyrate and propionate annotated)",Included,Included,,Repeated samples per person handled with mixed models
+2,"Franzosa et al. (2019), PRISM + Validation",PRJNA400072; ST001000; supplementary datasets,"88 CD, 56 controls",Yes (propionate; butyrate merged with isobutyrate),Included,Included,,
+3,IBDomics,PRJNA1198911,"103 CD, 49 controls",No,Shortlist,Excluded,Raw sequencing data only,"Raw reads only (366 runs, 3.4 TB); also no metabolomics"
+4,Sheba / IIRN,PRJNA1057679,"up to 80 CD, 43 controls","Yes, no SCFA",Shortlist,Excluded,No SCFA measured,"545 metabolites, no SCFA; raw reads only"
+5,"He et al. (2017), China",,"up to 49 CD, 54 controls",No,Shortlist,Excluded,No metabolomics,Age filter also unclear
+6,"London (Gut Microbes, 2025)",PRJEB86986,"23 CD, 20 controls",,Shortlist,Excluded,No shotgun metagenome,16S only
+7,1000IBD,EGA,,,Shortlist,Excluded,Restricted access,"Controlled access, application needed"
+8,"Singapore (Gut Pathogens, 2021)",PRJEB39813,"25 CD, 25 controls",,Shortlist,Excluded,Raw sequencing data only,Raw reads only (public since 2021); age not reported
+9,"Sun Yat-sen (EMBO Mol Med, 2024)",Supplementary tables EV1–EV12,"278 CD, 28 controls",,Shortlist,Excluded,Eligibility could not be verified,Status not resolved
+10,Renji (Ning 2023),PRJCA017408; MTBLS8713,,,Screening,Excluded,CD not separable from IBD,Only pooled IBD labels
+11,Weng 2019,,,,Screening,Excluded,CD not separable from IBD,Only pooled IBD labels
+12,"Barcelona (Serrano-Gómez et al., 2025)",PRJNA1171764,,,Screening,Excluded,Restricted access,Metabolome only on request
+13,Japan 4D,,,,Screening,Excluded,Restricted access,Diagnosis labels not released
+14,"SCFA-only studies (Poland, Turkey)",,,,Screening,Excluded,No shotgun metagenome,"SCFA measurements only, no metagenome; no individual values published (two studies, Poland and Turkey)"
+15,Hall et al. (2017),,,,Screening,Excluded,No metabolomics,No metabolomics; diversity analysed and reported in the appendix (see methods 1.10)
+16,Ijaz et al. (2017),,,,Screening,Excluded,Children only,Paediatric CD cohort
+17,Li et al. (2014),,,,Screening,Excluded,Eligibility could not be verified,"Checked, eligibility not documented"
+18,Vich Vila et al. (2018),EGA,,,Screening,Excluded,CD not separable from IBD,IBD patients without CD subgroup in the public data
+19,China early-CD (2022),,,,Screening,Excluded,No shotgun metagenome,16S only
+20,"Location-specific signatures of Crohn's disease at a multi-omics scale (Gonzalez et al., Microbiome 2022)","PRJNA1053872/PRJNA1057679-sister study: IBD200 — metabolomics MassIVE MSV000084908, metagenomics QIITA 11549",CD (103) + UC (60) + healthy (19),Yes,Screening,Excluded,Metabolomics not usable for SCFA,Untargeted metabolomics (LC-MS/GNPS); CD and controls would otherwise be usable
+21,"Gastrointestinal surgery for IBD persistently lowers microbiome and metabolome diversity (Sarkar/Boland, Inflamm Bowel Dis 2021)","EBI/ENA ERP121770, MassIVE MSV000082221, Qiita 11546",CD (79) + UC (50),Yes (untargeted),Screening,Excluded,No healthy controls,CD and UC only; metabolomics also untargeted
+22,"Multi 'Omics Analysis of Intestinal Tissue in Ankylosing Spondylitis (Regner et al., Frontiers in Immunology 2021)",not resolvable,CD (27) + healthy (24) + axSpA (21) + Overlap (12),Yes (untargeted),Screening,Excluded,Metabolomics not usable for SCFA,Untargeted metabolomics (184 features); accession not publicly resolvable; focus on axial spondyloarthritis
+23,"Metabonomics of human fecal extracts characterize UC, CD and healthy individuals (Bjerrum et al.)",PMC4289537 / Metabolomics 2014,CD (44) + UC (48) + healthy (21),Yes (only ¹H-NMR),Screening,Excluded,No shotgun metagenome,No sequencing data; 1H-NMR metabolomics only
+24,"Alterations in lipid, amino acid, and energy metabolism distinguish CD from UC and control subjects by serum metabolomic profiling",Metabolomics Workbench ST000899,CD + UC + healthy (sample size unknown),Yes (Serum),Screening,Excluded,No shotgun metagenome,No linked metagenome of the same cohort; serum metabolomics
+25,"Interplay between stool microRNAs, microbiota and SCFA in CD — preliminary study (BMC Gastroenterol 2020)",PRJNA603658 (16S) + GSE144535 (miRNA),CD (15) + healthy (9),"Yes (targeted SCFA, MS)",Screening,Excluded,No shotgun metagenome,"16S only (PRJNA603658) with targeted SCFA; 15 CD, 9 controls"
+26,16S amplicon sequence analysis of gut microbiome in IBD,PRJDB6133,"23 healthy, 30 UC, 25 CD",Unclear,Screening,Excluded,No shotgun metagenome,16S only; metabolomics status not verified
+27,"16S and MGS data, treatment-naive pediatric CD microbiome",PRJEB21933 / PRJNA429990,Paediatric CD (20 CD/20 controls),No,Screening,Excluded,Children only,"Paediatric CD (20 CD, 20 controls); no metabolomics"
+28,123CD-metagenomics,PRJEB15371,CD (49) + healthy (56),No,Screening,Excluded,No metabolomics,
+29,"WGS faecal microbiomes, healthy + IBD (plasmidome focus)",PRJNA813736,"IBD, not CD-specific",No,Screening,Excluded,CD not separable from IBD,IBD not CD-specific; no metabolomics
+30,Rectal swab vs. tissue samples in IBD,PRJNA909073,CD (33) + UC (54) + healthy (21),No,Screening,Excluded,No metabolomics,Sampling method comparison
+31,Guiding longitudinal sampling in IBD cohorts,PRJEB23009,CD (resection),Unclear,Screening,Excluded,No healthy controls,CD after resection; metabolomics not confirmed
+32,Discovery of disease-adapted bacterial lineages in IBD,PRJNA993675,"IBD, thousands of patients",No,Screening,Excluded,CD not separable from IBD,IBD not CD-specific; no metabolomics
+33,Geographic patterns of gut microbiome in health and IBD,PRJEB6172,CD + UC vs. healthy,No,Screening,Excluded,No shotgun metagenome,16S only; no metabolomics
+34,"Microbial community diversities of gut, CD vs. healthy",PRJNA793776,CD vs. healthy,No,Screening,Excluded,No metabolomics,
+35,Gut microbiota of IBD patients and healthy volunteers,PRJNA938107,"IBD, not CD-specific",No,Screening,Excluded,CD not separable from IBD,IBD not CD-specific; no metabolomics
+36,Colonic barrier defects in UC (terminal ileum),PRJNA298762,"Ulcerative Colitis, not CD",,Screening,Excluded,Not CD or no patient cohort,Ulcerative colitis only
+37,Human gut metagenome (FMT for C. difficile),PRJNA296920,"C. difficile, not CD/IBD",,Screening,Excluded,Not CD or no patient cohort,"C. difficile, not IBD"
+38,Gut microbiota of Crohn's patients,PRJNA257186,Crohn's Disease,No,Screening,Excluded,No metabolomics,Small data volume
+39,Crohn's Disease viral and microbial metagenome,PRJEB3206,CD vs. healthy,No,Screening,Excluded,No metabolomics,Pérez-Brocal et al. (2013)
+40,Gut microbiome manipulation in CD (Saudi population),PRJNA1053658,CD vs. healthy,No,Screening,Excluded,No metabolomics,
+41,"IBD: CD, UC, Ischemic Colitis",PRJNA884507,CD among several diagnoses,No,Screening,Excluded,No metabolomics,Small groups
+42,Culturomics and metagenomics in IBD,PRJNA975689,"IBD, not CD-specific",No,Screening,Excluded,CD not separable from IBD,IBD not CD-specific; no metabolomics
+43,Inactive CD ileal microbiota linked to gene methylation,PRJNA486505,Crohn's Disease (inactive),No,Screening,Excluded,No metabolomics,Focus on epigenetics
+44,"Colonic lavage samples, CD remission vs. controls",PRJNA737297,Crohn's Disease,No,Screening,Excluded,No metabolomics,
+45,Dynamics of the gut microbiome in IBD,PRJEB18471,CD (49) + UC (60) + healthy (9),No,Screening,Excluded,No metabolomics,9 healthy controls; UC mixed in
+46,Luminal and mucosal-associated gut microbiota in CD,PRJNA240658,Crohn's Disease,No,Screening,Excluded,No metabolomics,
+47,Characteristics of gut microbiota in CD patients,PRJNA1024059,Crohn's Disease,No,Screening,Excluded,No metabolomics,
+48,Intestinal microbiota from STEC-infected patients,PRJEB23207,"STEC-infection, not CD",,Screening,Excluded,Not CD or no patient cohort,"STEC infection, not IBD"
+49,Mucosal gene regulation and microbiota in IBD,PRJEB14288,"IBD, not CD-specific",No,Screening,Excluded,CD not separable from IBD,IBD not CD-specific; host transcriptome focus; no metabolomics
+50,Functional characteristics of gut microbiota in CD,PRJNA1024678,Crohn's Disease,No,Screening,Excluded,No healthy controls,Only CD described; no metabolomics
+51,"Mucosa-associated bacteria metagenome, IBD vs. healthy",PRJNA240346,"IBD, not CD-specific",No,Screening,Excluded,CD not separable from IBD,IBD not CD-specific; no metabolomics
+52,Microbial imbalance in IBD at different taxonomic levels,PRJEB33711,CD (9) + UC (11) + healthy (10),No,Screening,Excluded,No metabolomics,"9 CD, 11 UC, 10 controls"
+53,Effects of FMT on gut microbiota in CD,PRJNA428898,Crohn's Disease (FMT study),No,Screening,Excluded,No metabolomics,Intervention study (FMT)
+54,Metagenomic species/gene catalog method (Nielsen et al. 2014),PRJEB1220,not CD-specific,,Screening,Excluded,Not CD or no patient cohort,"Methods paper (gene catalogue, Nielsen et al., 2014)"
