@@ -52,9 +52,11 @@ As of 2026-10-28, genus level, main analysis (10 % prevalence filter).
 - **Date:** 2026-08-26
 
 ### 0.3 Search criteria for datasets
-- **Decision:** paired same-stool samples are not needed, because groups are compared, not samples. Any metabolomics platform is fine if SCFAs are well annotated. Diet metadata are not used.
+- **Decision:** a dataset is included if it has CD and healthy controls with the diagnosis per person, adults (age ≥ 18), shotgun metagenomes and stool metabolomics with SCFAs measured and annotated, and processed profiles that are publicly available. Paired same-stool samples are not needed, because groups are compared, not samples. Any metabolomics platform is fine if SCFAs are well annotated. Diet metadata are not used.
+- **Search routes:** literature, ENA, Metabolomics Workbench, curatedMetagenomicData and GMrepo.
 - **Why:** untargeted HMP2 data annotate butyrate and propionate with high confidence; diet is approached through microbiome proxies.
 - **Date:** 2026-09-18
+- **Changes:** 2026-12-29: inclusion criteria and search routes added, as in `docs/dataset_search_tracker.xlsx`.
 
 ### 0.4 Excluded dataset candidates
 - **Decision:** 54 candidates screened → 45 excluded at screening → 9 shortlisted → 7 excluded → 2 meet every criterion (HMP2, Franzosa). Primary reason per candidate in `docs/dataset_search_tracker.xlsx` (also as CSV).
