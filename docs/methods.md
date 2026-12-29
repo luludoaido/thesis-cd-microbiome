@@ -179,10 +179,10 @@ As of 2026-10-28, genus level, main analysis (10 % prevalence filter).
 - **Source:** Wong 2011.
 - **Code:** `okabe_ito`, `col_diag` in `R/00_setup.R`.
 
-### 1.10 Hypothesis tests only with Franzosa and HMP2
-- **Rule:** the hypothesis scripts (`08`, `09`) use Franzosa and HMP2 only. Hall stays in the descriptive and diversity analyses.
-- **Why:** part of the Hall cohort was processed with a different lab kit, so the samples within the cohort are no longer comparable and the data cannot be used for the hypotheses.
-- **Changes:** Hall was used for SQ1/SQ2 from 2026-09-29 (9 CD / 12 control persons after exclusions). Not used for the hypotheses since 2026-11-09; reason recorded 2026-11-16.
+### 1.10 Franzosa and HMP2 only; Hall in the appendix
+- **Rule:** all analyses in the main text use Franzosa and HMP2 only. Hall diversity results are reported in the appendix with this limitation; Hall is not used for the hypotheses.
+- **Why:** the DNA extraction kit is identical with the centre (Atlanta: other kit, 89 samples; Boston: Qiagen, 170 samples), and all 9 CD persons are on Qiagen, while 9 of the 12 controls are on the other kit. Kit and diagnosis cannot be separated, and within Qiagen only 3 controls remain. A CD effect in Hall is therefore partly a kit effect.
+- **Changes:** Hall was used for SQ1/SQ2 from 2026-09-29 (9 CD / 12 control persons after exclusions). Not used for the hypotheses since 2026-11-09; reason recorded 2026-11-16. Diversity moved to the appendix on 2026-12-29 after the kit check (kit × diagnosis table); the scripts still compute Hall.
 
 ### 1.11 Main test and checks
 - **Rule:** continuous outcomes in Franzosa (one sample per person): Wilcoxon rank-sum test is the main test; lm with centre is the check and gives the effect size. Hall and HMP2: mixed model on all samples (1.5), Wilcoxon on the median per person as check. Every model effect is reported with a 95 % CI (t quantile, Satterthwaite df for lmer; `ci_cd()` in `R/00_setup.R`). Exceptions: binary outcomes (Fisher / logistic models, 10.6, 11.2), H2b (MaAsLin2, 11.3) and the diet score (lmer only, 16.3).
